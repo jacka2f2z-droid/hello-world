@@ -1,0 +1,22 @@
+name: Amber synthetic Windows capability probe
+on:
+  push:
+    branches: [codex/amber-windows-probe]
+    paths: [amber-cloud/probe.ps1, .github/workflows/amber-windows-probe.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: amber-synthetic-windows-probe
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, verified 2026-11-30
+        with:
+          persist-credentials: false
+      - name: Test only a newly created synthetic window
+        shell: powershell
+        run: .\amber-cloud\probe.ps1
