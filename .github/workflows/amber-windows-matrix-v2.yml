@@ -1,0 +1,21 @@
+name: Amber synthetic Windows scoring follow-up
+on:
+  push:
+    branches: [codex/amber-windows-matrix-v2]
+    paths: [amber-prototype/**, .github/workflows/amber-windows-matrix-v2.yml]
+permissions:
+  contents: read
+concurrency:
+  group: amber-synthetic-windows-matrix-v2
+  cancel-in-progress: true
+jobs:
+  matrix:
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build and test only synthetic applications
+        shell: pwsh
+        run: python .\amber-prototype\cloud\run_matrix.py
