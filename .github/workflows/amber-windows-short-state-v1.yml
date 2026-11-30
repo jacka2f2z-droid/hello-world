@@ -1,0 +1,21 @@
+name: Amber synthetic short-state pilot
+on:
+  push:
+    branches: [codex/amber-windows-short-state-v1]
+    paths: [amber-prototype/**, .github/workflows/amber-windows-short-state-v1.yml]
+permissions:
+  contents: read
+concurrency:
+  group: amber-synthetic-windows-short-state-v1
+  cancel-in-progress: true
+jobs:
+  matrix:
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compare only synthetic notice-event capture
+        shell: pwsh
+        run: python .\amber-prototype\cloud\run_comparison.py
